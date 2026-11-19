@@ -170,7 +170,7 @@ void IPopupMenuControl::Draw(IGraphics& g)
 
 void IPopupMenuControl::OnMouseDown(float x, float y, const IMouseMod& mod)
 {
-  if(GetState() == kExpanded)
+  if(GetState() == kExpanded && mActiveMenuPanel)
   {
     mMouseCellBounds = mActiveMenuPanel->HitTestCells(x, y);
     CollapseEverything();
@@ -190,6 +190,11 @@ void IPopupMenuControl::OnMouseDrag(float x, float y, float dX, float dY, const 
 
 void IPopupMenuControl::OnMouseOver(float x, float y, const IMouseMod& mod)
 {
+  // CollapseEverything() nulls mActiveMenuPanel before the close animation finishes (state kFlickering/
+  // kCollapsing/kIdling); a mouse move during those frames must not dereference it.
+  if(!mActiveMenuPanel)
+    return;
+
   mMouseCellBounds = mActiveMenuPanel->HitTestCells(x, y);
   
   // if the mouse event was outside of the active MenuPanel - could be on another menu or completely outside
