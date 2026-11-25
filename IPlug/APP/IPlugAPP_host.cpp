@@ -242,6 +242,7 @@ int IPlugAPPHost::GetMIDIPortNumber(ERoute direction, const char* nameToTest) co
   if (direction == ERoute::kInput)
   {
     if (nameStrView == OFF_TEXT) return 0;
+    if (!mMidiIn) return 0;   // --no-io / screenshot mode never creates the RtMidi objects
     
   #ifdef OS_MAC
     start = 2;
@@ -257,6 +258,7 @@ int IPlugAPPHost::GetMIDIPortNumber(ERoute direction, const char* nameToTest) co
   else
   {
     if (nameStrView == OFF_TEXT) return 0;
+    if (!mMidiOut) return 0;  // --no-io / screenshot mode never creates the RtMidi objects
   
   #ifdef OS_MAC
     start = 2;
