@@ -662,7 +662,7 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
           // Get temp directory
           #ifdef OS_WIN
           char tempPath[MAX_PATH];
-          GetTempPathA(MAX_PATH, tempPath);
+          GetTempPath(MAX_PATH, tempPath); // UTF-8 via win32_utf8.h, as SaveWindowScreenshot expects
           path.SetFormatted(512, "%s%s_screenshot_%s.png",
                             tempPath,
                             PLUG_NAME,
@@ -684,7 +684,7 @@ WDL_DLGRET IPlugAPPHost::MainDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPA
             if (result == IDYES)
             {
               #ifdef OS_WIN
-              ShellExecuteA(NULL, "open", path.Get(), NULL, NULL, SW_SHOWNORMAL);
+              ShellExecute(NULL, "open", path.Get(), NULL, NULL, SW_SHOWNORMAL);
               #elif defined OS_MAC
               WDL_String cmd;
               cmd.SetFormatted(1024, "open \"%s\"", path.Get());
